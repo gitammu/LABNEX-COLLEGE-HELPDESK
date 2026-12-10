@@ -1,0 +1,1055 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DineFlow | Restaurant Management</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #f8f5ef;
+    color: #30251e;
+}
+
+/* HEADER */
+header {
+    background: #211710;
+    color: white;
+    padding: 20px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: #e8b96d;
+}
+
+.tagline {
+    color: #b9a895;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-top: 4px;
+}
+
+.header-right {
+    color: #f0cf9c;
+    border: 1px solid #80613e;
+    padding: 10px 17px;
+    border-radius: 25px;
+    font-size: 12px;
+}
+
+/* HERO */
+.hero {
+    margin: 25px auto;
+    width: 92%;
+    min-height: 190px;
+    padding: 35px;
+    border-radius: 20px;
+    color: white;
+    background:
+      linear-gradient(90deg,#25180fdd,#25180f77),
+      url("https://static.wixstatic.com/media/8abdf7_540a1a6e2e9e4dfe9b6acc0e0eae525b~mv2.jpg/v1/fill/w_1253,h_835,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/8abdf7_540a1a6e2e9e4dfe9b6acc0e0eae525b~mv2.jpg");
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.hero h1 {
+    font-family: Georgia, serif;
+    font-size: 36px;
+    margin-bottom: 12px;
+}
+
+.hero p {
+    color: #f3dfc6;
+    font-size: 14px;
+}
+
+/* MAIN */
+.container {
+    width: 92%;
+    margin: auto;
+}
+
+/* DASHBOARD */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 16px;
+    margin: 25px 0;
+}
+
+.stat {
+    background: white;
+    padding: 21px;
+    border-radius: 15px;
+    border: 1px solid #eee4d7;
+    box-shadow: 0 5px 20px #4b29100c;
+    transition: .3s;
+}
+
+.stat:hover {
+    transform: translateY(-5px);
+}
+
+.stat-icon {
+    font-size: 25px;
+}
+
+.stat h2 {
+    color: #a36c32;
+    margin: 8px 0 4px;
+    font-size: 27px;
+}
+
+.stat p {
+    font-size: 13px;
+    color: #968779;
+}
+
+/* SECTION TITLE */
+.section-title {
+    margin: 32px 0 17px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.section-title h2 {
+    font-family: Georgia, serif;
+    font-size: 23px;
+}
+
+/* TABLES */
+.table-grid {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 15px;
+}
+
+.table-card {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    border: 2px solid #eee5d9;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.table-card:hover {
+    transform: translateY(-4px);
+    border-color: #c18b4d;
+}
+
+.table-card.selected {
+    border-color: #a36c32;
+    background: #fffaf1;
+}
+
+.table-number {
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.table-card p {
+    color: #958678;
+    font-size: 12px;
+    margin: 8px 0;
+}
+
+.table-amount {
+    font-weight: bold;
+    color: #a36c32;
+    font-size: 18px;
+}
+
+.status {
+    display: inline-block;
+    border-radius: 20px;
+    padding: 6px 11px;
+    font-size: 11px;
+    font-weight: bold;
+    margin-top: 8px;
+}
+
+.pending {
+    background: #fff0d4;
+    color: #a96a14;
+}
+
+.preparing {
+    background: #e8e1ff;
+    color: #6747b2;
+}
+
+.served {
+    background: #dff5e7;
+    color: #25804a;
+}
+
+.paid {
+    background: #dceefa;
+    color: #2471a5;
+}
+
+.available {
+    background: #e6f5ed;
+    color: #228154;
+}
+
+/* PANELS */
+.panel {
+    background: white;
+    border: 1px solid #eee5d9;
+    border-radius: 17px;
+    padding: 23px;
+    margin: 25px 0;
+    box-shadow: 0 5px 20px #4b29100a;
+}
+
+.panel h2 {
+    font-family: Georgia, serif;
+    margin-bottom: 18px;
+    font-size: 22px;
+}
+
+/* MENU */
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(210px,1fr));
+    gap: 19px;
+}
+
+.food-card {
+    border: 1px solid #eee5d9;
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    transition: .3s;
+}
+
+.food-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 24px #4b29101c;
+}
+
+.food-card img {
+    width: 100%;
+    height: 145px;
+    object-fit: cover;
+    display: block;
+    background: #e8dfd3;
+}
+
+.food-info {
+    padding: 15px;
+}
+
+.food-info h3 {
+    font-size: 16px;
+    margin-bottom: 6px;
+}
+
+.food-info p {
+    color: #a36c32;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.food-info button {
+    width: 100%;
+}
+
+/* BUTTONS */
+button {
+    background: #98642f;
+    color: white;
+    border: none;
+    border-radius: 9px;
+    padding: 11px 15px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .25s;
+}
+
+button:hover {
+    background: #67421e;
+    transform: translateY(-2px);
+}
+
+button:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.secondary {
+    background: #e9e1d6;
+    color: #493522;
+}
+
+.secondary:hover {
+    background: #d8c8b5;
+}
+
+.green {
+    background: #23855c;
+}
+
+.green:hover {
+    background: #176344;
+}
+
+.red {
+    background: #b74e46;
+}
+
+.red:hover {
+    background: #91372f;
+}
+
+/* ORDER AREA */
+.order-layout {
+    display: grid;
+    grid-template-columns: 1.3fr .7fr;
+    gap: 20px;
+}
+
+.order-box {
+    background: #fffaf3;
+    padding: 18px;
+    border-radius: 13px;
+    border: 1px solid #eee2d3;
+}
+
+.order-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 13px 0;
+    border-bottom: 1px solid #e8dfd4;
+    flex-wrap: wrap;
+}
+
+.item-name {
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.item-price {
+    color: #9b6a36;
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+.quantity {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.quantity button {
+    padding: 5px 10px;
+    border-radius: 7px;
+}
+
+.remove {
+    background: #b94b42;
+    padding: 6px 9px;
+}
+
+.bill-total {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 0;
+    font-weight: bold;
+    font-size: 20px;
+}
+
+.bill-note {
+    color: #8e806f;
+    font-size: 12px;
+    margin: 10px 0;
+}
+
+.status-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 15px;
+}
+
+.status-controls button {
+    flex: 1;
+    min-width: 110px;
+}
+
+/* HISTORY */
+.history-row {
+    background: #fffaf3;
+    padding: 13px;
+    border-radius: 10px;
+    margin-bottom: 9px;
+    font-size: 13px;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.empty {
+    padding: 20px;
+    color: #998b7b;
+    text-align: center;
+    background: #fffaf3;
+    border-radius: 10px;
+}
+
+/* FOOTER */
+footer {
+    background: #211710;
+    color: #c9b8a4;
+    text-align: center;
+    padding: 25px;
+    margin-top: 35px;
+    font-size: 13px;
+}
+
+@media(max-width:850px) {
+    .stats {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .table-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .order-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width:500px) {
+    .hero h1 {
+        font-size: 27px;
+    }
+
+    .hero {
+        padding: 25px;
+    }
+
+    .table-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .section-title h2 {
+        font-size: 19px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div>
+        <div class="logo">🍴 Dine<span>Flow</span></div>
+        <div class="tagline">A BETTER WAY TO SERVE</div>
+    </div>
+    <div class="header-right">✦ RESTAURANT MANAGEMENT</div>
+</header>
+
+<section class="hero">
+    <h1>Good Food. Great Experience.</h1>
+    <p>Manage tables, take orders and create bills with ease.</p>
+</section>
+
+<div class="container">
+
+    <!-- DASHBOARD -->
+    <div class="stats">
+
+        <div class="stat">
+            <div class="stat-icon">🪑</div>
+            <h2 id="occupied">3</h2>
+            <p>Active Tables</p>
+        </div>
+
+        <div class="stat">
+            <div class="stat-icon">🍽️</div>
+            <h2 id="totalOrders">3</h2>
+            <p>Total Active Orders</p>
+        </div>
+
+        <div class="stat">
+            <div class="stat-icon">⏳</div>
+            <h2 id="pendingCount">1</h2>
+            <p>Pending Orders</p>
+        </div>
+
+        <div class="stat">
+            <div class="stat-icon">💰</div>
+            <h2 id="sales">₹0</h2>
+            <p>Today's Paid Sales</p>
+        </div>
+
+    </div>
+
+    <!-- TABLE SECTION -->
+    <div class="section-title">
+        <h2>🪑 Table Overview</h2>
+        <span style="color:#948575;font-size:12px">
+            Select a table to manage its order
+        </span>
+    </div>
+
+    <div class="table-grid" id="tableGrid"></div>
+
+    <!-- MENU -->
+    <div class="section-title">
+        <h2>🍲 Our Special Menu</h2>
+    </div>
+
+    <div class="panel">
+        <div class="menu-grid" id="menuGrid"></div>
+    </div>
+
+    <!-- ORDER MANAGEMENT -->
+    <div class="panel">
+        <h2>🧾 Order Management</h2>
+
+        <div style="margin-bottom:18px">
+            <label for="tableSelect">Select Table Number</label>
+            <select id="tableSelect" onchange="selectTable()"
+            style="margin-top:8px;max-width:250px">
+                <option value="1">Table 1</option>
+                <option value="2">Table 2</option>
+                <option value="3">Table 3</option>
+                <option value="4">Table 4</option>
+            </select>
+        </div>
+
+        <div class="order-layout">
+
+            <div class="order-box">
+                <h3 id="orderHeading">Table 1 Order</h3>
+                <div id="orderItems"></div>
+            </div>
+
+            <div class="order-box">
+                <h3>Bill Summary</h3>
+
+                <p class="bill-note">Selected table's order total</p>
+
+                <div class="bill-total">
+                    <span>Total</span>
+                    <span id="billTotal">₹450</span>
+                </div>
+
+                <p class="bill-note">
+                    Food bill only. No additional tax included.
+                </p>
+
+                <button class="green" style="width:100%"
+                onclick="generateBill()">
+                    Generate Final Bill
+                </button>
+
+                <div class="status-controls">
+                    <button onclick="changeStatus('Pending')">
+                        Pending
+                    </button>
+
+                    <button onclick="changeStatus('Preparing')">
+                        Preparing
+                    </button>
+
+                    <button onclick="changeStatus('Served')">
+                        Served
+                    </button>
+
+                    <button class="green" onclick="markPaid()">
+                        Mark Paid
+                    </button>
+                </div>
+
+                <p class="bill-note" id="currentStatus">
+                    Current status: Preparing
+                </p>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- TRANSACTION HISTORY -->
+    <div class="panel">
+        <h2>📜 Paid Order History</h2>
+        <div id="history">
+            <div class="empty">No paid orders yet.</div>
+        </div>
+    </div>
+
+</div>
+
+<footer>
+    © 2026 DineFlow | Restaurant Order Management System
+    <br><br>
+    Crafted using HTML • CSS • JavaScript
+</footer>
+
+<script>
+
+// MENU DATABASE - 10 FOOD ITEMS
+const menu = [
+ {id:1,name:"Chicken Biryani",price:225,
+ image:"https://b.zmtcdn.com/data/pictures/9/19991799/1535c9a3b7d979a5b66a701dc472a8ea.jpg"},
+
+ {id:2,name:"Masala Dosa",price:100,
+ image:"https://b.zmtcdn.com/data/pictures/chains/8/22476698/1768553392f57e71f0-c607-4136-b500-ea4d4424226a.png"},
+
+ {id:3,name:"Paneer Butter Masala",price:240,
+ image:"https://tb-static.uber.com/prod/image-proc/processed_images/0a195a95fa5cc615af6411778c180540/1da9a9e826d15157cea1c5bb8696f248.jpeg"},
+
+ {id:4,name:"Veg Pizza",price:280,
+ image:"https://media-assets.swiggy.com/swiggy/image/upload/f_auto%2Cq_auto%2Cfl_lossy/RX_THUMBNAIL/IMAGES/VENDOR/2026/3/19/cf1cab85-3b95-48ec-b3a4-1d1309c11350_1072635.jpg"},
+
+ {id:5,name:"Classic Burger",price:180,
+ image:"https://b.zmtcdn.com/data/pictures/chains/7/20767717/73d3a831a3558d12570c83c93a62ddaf.jpg"},
+
+ {id:6,name:"Noodles",price:160,
+ image:"https://static.wixstatic.com/media/8abdf7_540a1a6e2e9e4dfe9b6acc0e0eae525b~mv2.jpg/v1/fill/w_1253,h_835,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/8abdf7_540a1a6e2e9e4dfe9b6acc0e0eae525b~mv2.jpg"},
+
+ {id:7,name:"French Fries",price:100,
+ image:"https://media-assets.swiggy.com/swiggy/image/upload/f_auto%2Cq_auto%2Cfl_lossy/RX_THUMBNAIL/IMAGES/VENDOR/2026/3/19/cf1cab85-3b95-48ec-b3a4-1d1309c11350_1072635.jpg"},
+
+ {id:8,name:"Fresh Lime Soda",price:60,
+ image:"https://b.zmtcdn.com/data/pictures/chains/8/22476698/1768553392f57e71f0-c607-4136-b500-ea4d4424226a.png"},
+
+ {id:9,name:"Chocolate Shake",price:220,
+ image:"https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy%2Cf_auto%2Cq_auto%2Cw_366/RX_THUMBNAIL/IMAGES/VENDOR/2026/3/30/e970aeec-1f2e-42ba-8281-070c5ef6308f_1103377.jpg"},
+
+ {id:10,name:"Gulab Jamun",price:80,
+ image:"https://b.zmtcdn.com/data/pictures/9/19991799/1535c9a3b7d979a5b66a701dc472a8ea.jpg"}
+];
+
+// FOUR TABLES
+let orders = {
+ 1:{status:"Preparing",items:[{id:1,qty:2}]},
+ 2:{status:"Served",items:[{id:4,qty:1},{id:5,qty:1},{id:9,qty:1}]},
+ 3:null,
+ 4:{status:"Pending",items:[{id:4,qty:1},{id:8,qty:1}]}
+};
+
+let selectedTable = 1;
+let dailySales = 0;
+let paidHistory = [];
+
+// GET FOOD
+function getFood(id) {
+    return menu.find(food => food.id === id);
+}
+
+// CALCULATE ORDER TOTAL
+function getTotal(order) {
+    if(!order) return 0;
+
+    return order.items.reduce((sum,item) => {
+        let food = getFood(item.id);
+        return sum + food.price * item.qty;
+    },0);
+}
+
+// DISPLAY MENU
+function displayMenu() {
+
+    let grid = document.getElementById("menuGrid");
+
+    grid.innerHTML = menu.map(food => `
+        <div class="food-card">
+
+            <img src="${food.image}"
+                 alt="${food.name}"
+                 loading="lazy"
+                 onerror="this.src='https://placehold.co/500x300/f0e5d5/6b4b2e?text=Food+Image'">
+
+            <div class="food-info">
+                <h3>${food.name}</h3>
+                <p>₹${food.price}</p>
+                <button onclick="addItem(${food.id})">
+                    + Add to Order
+                </button>
+            </div>
+
+        </div>
+    `).join("");
+}
+
+// SELECT TABLE
+function selectTable() {
+
+    selectedTable = Number(
+        document.getElementById("tableSelect").value
+    );
+
+    displayOrders();
+}
+
+// ADD FOOD ITEM
+function addItem(id) {
+
+    let order = orders[selectedTable];
+
+    if(!order || order.status === "Paid") {
+        order = {status:"Pending",items:[]};
+        orders[selectedTable] = order;
+    }
+
+    let item = order.items.find(i => i.id === id);
+
+    if(item) {
+        item.qty++;
+    } else {
+        order.items.push({id:id,qty:1});
+    }
+
+    displayOrders();
+}
+
+// CHANGE QUANTITY
+function changeQuantity(id,amount) {
+
+    let order = orders[selectedTable];
+
+    if(!order || order.status === "Paid") return;
+
+    let item = order.items.find(i => i.id === id);
+
+    if(!item) return;
+
+    item.qty += amount;
+
+    if(item.qty <= 0) {
+        order.items = order.items.filter(i => i.id !== id);
+    }
+
+    if(order.items.length === 0) {
+        orders[selectedTable] = null;
+    }
+
+    displayOrders();
+}
+
+// CANCEL ITEM
+function cancelItem(id) {
+
+    let order = orders[selectedTable];
+
+    if(!order || order.status === "Paid") return;
+
+    let food = getFood(id);
+
+    if(!confirm("Remove " + food.name + " from this order?")) {
+        return;
+    }
+
+    order.items = order.items.filter(i => i.id !== id);
+
+    if(order.items.length === 0) {
+        orders[selectedTable] = null;
+    }
+
+    displayOrders();
+}
+
+// DISPLAY CURRENT ORDER
+function displayCurrentOrder() {
+
+    let order = orders[selectedTable];
+
+    document.getElementById("orderHeading").textContent =
+    "Table " + selectedTable + " Order";
+
+    if(!order || order.items.length === 0) {
+
+        document.getElementById("orderItems").innerHTML =
+        '<div class="empty">No items added. Select food from the menu.</div>';
+
+        document.getElementById("billTotal").textContent = "₹0";
+
+        document.getElementById("currentStatus").textContent =
+        "Current status: Available";
+
+        return;
+    }
+
+    let locked = order.status === "Paid";
+
+    document.getElementById("orderItems").innerHTML =
+    order.items.map(item => {
+
+        let food = getFood(item.id);
+
+        return `
+        <div class="order-item">
+
+            <div>
+                <div class="item-name">${food.name}</div>
+                <div class="item-price">
+                    ₹${food.price} × ${item.qty}
+                </div>
+            </div>
+
+            <div class="quantity">
+
+                <button class="secondary"
+                ${locked ? "disabled":""}
+                onclick="changeQuantity(${food.id},-1)">−</button>
+
+                <strong>${item.qty}</strong>
+
+                <button class="secondary"
+                ${locked ? "disabled":""}
+                onclick="changeQuantity(${food.id},1)">+</button>
+
+                <button class="remove"
+                ${locked ? "disabled":""}
+                onclick="cancelItem(${food.id})">✕</button>
+
+            </div>
+
+        </div>
+        `;
+    }).join("");
+
+    document.getElementById("billTotal").textContent =
+    "₹" + getTotal(order);
+
+    document.getElementById("currentStatus").textContent =
+    "Current status: " + order.status;
+}
+
+// GENERATE BILL
+function generateBill() {
+
+    let order = orders[selectedTable];
+
+    if(!order || order.items.length === 0) {
+        alert("No food items in this table order!");
+        return;
+    }
+
+    let bill = "DINEFLOW RESTAURANT\n";
+    bill += "-------------------------\n";
+    bill += "Table Number: " + selectedTable + "\n\n";
+
+    order.items.forEach(item => {
+
+        let food = getFood(item.id);
+
+        bill += food.name + "\n";
+        bill += item.qty + " x Rs." + food.price +
+        " = Rs." + (item.qty * food.price) + "\n";
+    });
+
+    bill += "\n-------------------------\n";
+    bill += "TOTAL: Rs." + getTotal(order);
+    bill += "\nStatus: " + order.status;
+    bill += "\nThank you for dining with us!";
+
+    alert(bill);
+}
+
+// CHANGE ORDER STATUS
+function changeStatus(status) {
+
+    let order = orders[selectedTable];
+
+    if(!order || order.items.length === 0) {
+        alert("Please add items before changing status!");
+        return;
+    }
+
+    if(order.status === "Paid") {
+        alert("This order is already paid!");
+        return;
+    }
+
+    order.status = status;
+
+    displayOrders();
+
+    alert("Table " + selectedTable +
+          " status changed to " + status);
+}
+
+// MARK PAID
+function markPaid() {
+
+    let order = orders[selectedTable];
+
+    if(!order || order.items.length === 0) {
+        alert("No order available for payment!");
+        return;
+    }
+
+    if(order.status === "Paid") {
+        alert("This order is already paid!");
+        return;
+    }
+
+    let amount = getTotal(order);
+
+    if(!confirm("Confirm payment of ₹" + amount +
+                " for Table " + selectedTable + "?")) {
+        return;
+    }
+
+    order.status = "Paid";
+
+    dailySales += amount;
+
+    paidHistory.unshift({
+        table:selectedTable,
+        amount:amount,
+        date:new Date().toLocaleTimeString()
+    });
+
+    displayOrders();
+
+    alert("Payment successful! ₹" + amount +
+          " added to today's sales.");
+}
+
+// TABLE OVERVIEW
+function displayTables() {
+
+    let grid = document.getElementById("tableGrid");
+
+    grid.innerHTML = "";
+
+    for(let i=1;i<=4;i++) {
+
+        let order = orders[i];
+
+        let status = order ? order.status : "Available";
+
+        let total = getTotal(order);
+
+        let active = selectedTable === i ? "selected":"";
+
+        let statusClass = status.toLowerCase();
+
+        grid.innerHTML += `
+        <div class="table-card ${active}"
+             onclick="chooseTable(${i})">
+
+            <div class="table-number">🪑 Table ${i}</div>
+
+            <p>${order ? order.items.length + " food items" : "Ready for guests"}</p>
+
+            <div class="table-amount">
+                ₹${total}
+            </div>
+
+            <span class="status ${statusClass}">
+                ${status}
+            </span>
+
+        </div>
+        `;
+    }
+}
+
+// CHOOSE TABLE
+function chooseTable(number) {
+
+    selectedTable = number;
+
+    document.getElementById("tableSelect").value = number;
+
+    displayOrders();
+}
+
+// PAID HISTORY
+function displayHistory() {
+
+    let history = document.getElementById("history");
+
+    if(paidHistory.length === 0) {
+        history.innerHTML =
+        '<div class="empty">No paid orders yet.</div>';
+        return;
+    }
+
+    history.innerHTML = paidHistory.map(record => `
+        <div class="history-row">
+            <strong>Table ${record.table}</strong>
+            <span>₹${record.amount}</span>
+            <span>${record.date}</span>
+            <span class="status paid">PAID</span>
+        </div>
+    `).join("");
+}
+
+// UPDATE DASHBOARD
+function updateDashboard() {
+
+    let active = Object.values(orders).filter(
+        order => order && order.status !== "Paid"
+    ).length;
+
+    let pending = Object.values(orders).filter(
+        order => order && order.status === "Pending"
+    ).length;
+
+    document.getElementById("occupied").textContent = active;
+
+    document.getElementById("totalOrders").textContent = active;
+
+    document.getElementById("pendingCount").textContent = pending;
+
+    document.getElementById("sales").textContent =
+    "₹" + dailySales;
+}
+
+// REFRESH EVERYTHING
+function displayOrders() {
+
+    displayTables();
+    displayCurrentOrder();
+    displayHistory();
+    updateDashboard();
+}
+
+// START APPLICATION
+displayMenu();
+displayOrders();
+
+</script>
+
+</body>
+</html>
